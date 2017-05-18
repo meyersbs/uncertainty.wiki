@@ -67,41 +67,45 @@ The first character in the surface pattern of the current token.<sup><b>[`[1]`](
 
 ##### 6) Part-of-Speech Tags w/ a Window of Length 2
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Substring: ``Cells`` (<em>NNS</em>) ``in`` (<em>IN</em>) ``Regulating`` (<em>VBG</em>) ``Cellular`` (<em>JJ</em>) ``Immunity`` (<em>NN</em>) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Current Token: ``Regulating`` (<em>VBG</em>) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Features: ``NNS``, ``IN``, ``VBG``, ``JJ``, ``NN``<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Formatted Features: ``pos_-2_NNS``, ``pos_-1_IN``, ``pos_0_VBG``, ``pos_1_JJ``, ``pos_2_NN``
+| Substring             | ``Cells ``     | ``in``        | ``Regulating`` | ``Cellular`` | ``Immunity`` |
+|----------------------:|:---------------|:--------------|:---------------|:-------------|:-------------|
+| <b>Relative Index</b> | ``-2``         | ``-1``        | ``0``          | ``1``        | ``2``        |
+| <b>Features</b>       | ``NNS``        | ``IN``        | ``VBG``        | ``JJ``       | ``NN``       |
+| <b>Formatted</b>      | ``pos_-2_NNS`` | ``pos_-1_IN`` | ``pos_0_VBG``  | ``pos_1_JJ`` | ``pos_2_NN`` |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L229-L247)
+&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L229-L247)
 
 ##### 7) Syntactic Chunk w/ a Window of Length 2
 
-The Chunk tags used in Vincze <em>et al.</em><sup><b>[`[1]`](#f1)</b></sup> were obtained using the C&C Chunker. Due to lack of availability, we used the <<CHUNKER>> from NLTK.
+The Chunk tags used in Vincze <em>et al.</em><sup><b>[`[2]`](#f2)</b></sup> were obtained using the C&C Chunker. Due to lack of availability, we used the we trained our own [NLTK chunker](uncertainty/SuperChunker.py) using NLTK's ``treebank_chunk`` and ``conll2000`` corpora.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Substring: ``Cells`` (<em>I-np</em>) ``in`` (<em>B-pp</em>) ``Regulating`` (<em>B-vp</em>) ``Cellular`` (<em>B-np</em>) ``Immunity`` (<em>I-np</em>) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Current Token: ``Regulating`` (<em>B-vp</em>) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Features: ``I-np``, ``B-pp``, ``B-vp``, ``B-np``, ``I-np``<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Formatted Features: ``chunk_-2_I-np``, ``chunk_-1_B-pp``, ``chunk_0_B-vp``, ``chunk_1_B-np``, ``chunk_2_I-np``
+| Substring             | ``Cells ``        | ``in``            | ``Regulating``   | ``Cellular``     | ``Immunity``     |
+|----------------------:|:------------------|:------------------|:-----------------|:-----------------|:-----------------|
+| <b>Relative Index</b> | ``-2``            | ``-1``            | ``0``            | ``1``            | ``2``            |
+| <b>Features</b>       | ``I-NP``          | ``B-PP``          | ``B-VP``         | ``B-NP``         | ``I-NP``         |
+| <b>Formatted</b>      | ``chunk_-2_I-NP`` | ``chunk_-1_B-PP`` | ``chunk_0_B-VP`` | ``chunk_1_B-NP`` | ``chunk_2_I-NP`` |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L267-L285)
+&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L267-L285)
 
 ##### 8-A) Stems/Lemmas w/ Current Chunk w/ a Window of Length 1<sup><b>[`[1]`](#f1)</b></sup>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Substring: ``Cells`` (<em>NNS/I-np</em>) ``in`` (<em>IN/B-pp</em>) ``Regulating`` (<em>VBG/B-vp</em>) ``Cellular`` (<em>JJ/B-np</em>) ``Immunity`` (<em>NN/I-np</em>) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Current Token: ``Regulating`` (<em>VBG/B-vp</em>)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Features: ``B-vp in``, ``B-vp regul``, ``B-vp cellular``<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Formatted Features: ``L_-1_in_C_0_O``, ``L_0_regulate_C_0_O``, ``L_1_cellular_C_0_O``
+| Substring             | ``in``               | ``Regulating``            | ``Cellular``              |
+|----------------------:|:---------------------|:--------------------------|:--------------------------|
+| <b>Relative Index</b> | ``-1``               | ``0``                     | ``1``                     |
+| <b>Features</b>       | ``in``               | ``B-vp``, ``regulate``    | ``cellular``              |
+| <b>Formatted</b>      | ``L_-1_in_C_0_B-VP`` | ``L_0_regulate_C_0_B-VP`` | ``L_1_cellular_C_0_B-VP`` |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L302-L321)
+&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L302-L321)
 
 ##### 8-B) Stems/Lemmas w/ Current POS w/ a Window of Length 1<sup><b>[`[1]`](#f1)</b></sup>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Substring: ``Cells`` (<em>NNS/I-np</em>) ``in`` (<em>IN/B-pp</em>) ``Regulating`` (<em>VBG/B-vp</em>) ``Cellular`` (<em>JJ/B-np</em>) ``Immunity`` (<em>NN/I-np</em>) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Current Token: ``Regulating`` (<em>VBG/B-vp</em>)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Features: ``VBG in``, ``VBG regul``, ``VBG cellular``<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Formatted Features: ``L_-1_in_P_0_VBG``, ``L_0_regulate_P_0_VBG``, ``L_1_cellular_P_0_VBG``
+| Substring             | ``in``              | ``Regulating``           | ``Cellular``             |
+|----------------------:|:--------------------|:-------------------------|:-------------------------|
+| <b>Relative Index</b> | ``-1``              | ``0``                    | ``1``                    |
+| <b>Features</b>       | ``in``              | ``VBG``, ``regulate``    | ``cellular``             |
+| <b>Formatted</b>      | ``L_-1_in_P_0_VBG`` | ``L_0_regulate_P_0_VBG`` | ``L_1_cellular_P_0_VBG`` |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L338-L357)
+&#128190; [Code](https://github.com/meyersbs/uncertainty/blob/development/uncertainty/features/features.py#L338-L357)
 
 ### &#9749; Footnotes
 

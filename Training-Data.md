@@ -1,4 +1,4 @@
-### Corpora
+### Training Data
 
 This classifier was trained using the human-annotated [Szeged Uncertainty Corpus](http://rgai.inf.u-szeged.hu/index.php?lang=en&page=uncertainty), which is composed of three sub-corpora:
 * BioScape 2.0<sup><b>[`[1]`](#f1)</b></sup>

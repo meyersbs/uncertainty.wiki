@@ -13,7 +13,7 @@ Vincze, V. (2015). Uncertainty detection in natural language texts (Doctoral dis
 * [Installation & Usage](https://github.com/meyersbs/uncertainty/wiki/Installation-&-Usage)
 * [Training Data](https://github.com/meyersbs/uncertainty/wiki/Training-Data)
 * [Feature Set](https://github.com/meyersbs/uncertainty/wiki/Feature-Set)
-* Classification
+* [Classification](https://github.com/meyersbs/uncertainty/wiki/Classification)
 * [Performance](https://github.com/meyersbs/uncertainty/wiki/Performance)
 
 ### &#9658; Contact
@@ -29,4 +29,4 @@ For questions regarding the annotated dataset or the theory behind the uncertain
 
 ### &#9749; Footnotes
 
-<a name="f1">`[1]`</a> [Vincze, V. (2015). Uncertainty detection in natural language texts (Doctoral dissertation, szte).](http://doktori.bibl.u-szeged.hu/2291/1/Vincze_Veronika_tezis.pdf)
+&#128195; <a name="f1">`[1]`</a> [Vincze, V. (2015). Uncertainty detection in natural language texts (Doctoral dissertation, szte).](http://doktori.bibl.u-szeged.hu/2291/1/Vincze_Veronika_tezis.pdf)

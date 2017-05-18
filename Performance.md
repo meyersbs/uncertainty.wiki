@@ -1,6 +1,6 @@
-### Performance
+### &#9658; Performance
 
-#### Word-Level Binary Classifier
+#### &#9733; Word-Level Binary Classifier
 
 |                    | Precision | Recall | F1-Score | Support |
 |-------------------:|:---------:|:------:|:--------:|:-------:|
@@ -8,7 +8,7 @@
 | <b>(U)ncertain</b> |      0.91 |   0.83 |     0.87 |    3609 |
 | <b>avg / total</b> |      1.00 |   1.00 |     1.00 |  267517 |
 
-#### Sentence-Level Binary Classifier
+#### &#9733; Sentence-Level Binary Classifier
 
 |                    | Precision | Recall | F1-Score | Support |
 |-------------------:|:---------:|:------:|:--------:|:-------:|
@@ -16,7 +16,7 @@
 | <b>(U)ncertain</b> |      0.92 |   0.89 |     0.90 |    2211 |
 | <b>avg / total</b> |      0.96 |   0.96 |     0.96 |   10838 |
 
-#### Word-Level Multiclass Classifier
+#### &#9733; Word-Level Multiclass Classifier
 
 |                        | Precision | Recall | F1-Score | Support |
 |-----------------------:|:---------:|:------:|:--------:|:-------:|
@@ -28,7 +28,7 @@
 |     <b>(U)ncertain</b> |      0.84 |   0.65 |     0.73 |    1996 |
 |     <b>avg / total</b> |      0.99 |   0.99 |     0.99 |  267517 |
 
-#### Sentence-Level Multiclass Classifier
+#### &#9733; Sentence-Level Multiclass Classifier
 
 |                        | Precision | Recall | F1-Score | Support |
 |-----------------------:|:---------:|:------:|:--------:|:-------:|

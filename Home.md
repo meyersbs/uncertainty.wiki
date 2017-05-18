@@ -10,11 +10,11 @@ Vincze, V. (2015). Uncertainty detection in natural language texts (Doctoral dis
 
 ### &#9658; Details
 
-* Installation & Usage
-* Training Data
-* Feature Set
+* [Installation & Usage](https://github.com/meyersbs/uncertainty/wiki/Installation-&-Usage)
+* [Training Data](https://github.com/meyersbs/uncertainty/wiki/Training-Data)
+* [Feature Set](https://github.com/meyersbs/uncertainty/wiki/Feature-Set)
 * Classification
-* Performance
+* [Performance](https://github.com/meyersbs/uncertainty/wiki/Performance)
 
 ### &#9658; Contact
 If you have questions regarding this API, please contact [bsm9339@rit.edu](mailto:bsm9339@rit.edu) (Benjamin Meyers) or [nm6061@rit.edu](mailto:nm6061@rit.edu) (Nuthan Munaiah).

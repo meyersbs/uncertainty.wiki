@@ -10,15 +10,21 @@ The features used for training are explained in the aforementioned paper, and we
 
 #### &#9733; Binary Classification
 
+Our model supports the original binary classification from Vincze <em>et al.</em><sup><b>[`[1]`](#f1)</b></sup>, where a label of `C` indicates `certainty` and a label of `U` indicates `uncertainty`. In the same manner as the original, a sentence is considered uncertain if any of the words within that sentence are uncertain. 
+
 #### &#9733; Multilabel Classification
 
-Vincze <em>et al.</em><sup><b>[`[1]`](#f1)</b></sup> trained their model using a Linear CRF (Maximum Entropy) algorithm; we used the equivalent Logistic Regression from scikit-learn. As described in the paper, the features are token-based, not sentence-based; the classifier attempts to classify tokens, and can then be applied to classify sentences as certain or uncertain by using the following heuristic: if a at least one token in the sentence is classified as uncertain, then the sentence may be regarded as uncertain.
+Our work extends the previous by breaking the `U` class into five distinct classes of <br>semantic</b> uncertainty:
+* `E`: Epistemic - the proposition is possible (based on our knowledge of the universe), but its truth-value cannot be determined.
+  * Ex: <em>It <b>may</b> be raining.</em>
+* `D`: Doxastic - the proposition is assumed to be true or false, but its truth-value cannot be determined.
+  * Ex: <em>He <b>believes</b> the Earth is flat.</em>
+* `I`: Investigation - the proposition is in the process of having its truth-value determined.
+  * Ex: <em>We <b>examined</b> the role of fire in the development of civilization.</em>
+* `N`: Condition - the proposition is truth or false based on the truth-value of another proposition.
+  * Ex: <em><b>If</b> it rains, we <b>will</b> stay inside.</em>
 
-In building the classifier, the independent variable is the human-annotated label of each token. The labels currently used are ``C`` used to denote a *certain* token and various ``U`` used to denote subcategories of *uncertain* tokens.
-
-However, our implementation expands upon aspects of Vincze <em>et al.</em><sup><b>[`[1]`](#f1)</b></sup> that are not strictly captured by a binary classifier: semantic levels of uncertainty. The four overarching levels of semantic uncertainty discussed in Vincze <em>et al.</em><sup><b>[`[1]`](#f1)</b></sup> are Epistemic, Doxastic, Investigation, and Condition. We will not detail what they mean here (I really recommend reading that paper; it's excellent!), but we will note the labels used in the multiclass classifier: ``E`` for Epistemic, ``D`` for Doxastic, ``I`` for Investigation, and ``N`` for Condition.
-
-We attempted to classify tokens and sentences based on the presence of uncertainty cues. Fortunately, Vincze <em>et al.</em><sup><b>[`[1]`](#f1)</b></sup> released an XML dataset containing each sentence and labeled cues, if any. Using the XML dataset and the previously described TSV dataset of pre-generated features, the algorithms in [this file](uncertainty/data/merge.py) compare the two datasets, matching sentences and outputting a new TSV file formatted in the same manner as the original, but with a sixth column (containing the multiclass label) inserted.
+The fifth class, `U`, is a little different than the other four. Given a sentence, if there are two or more labels of `E`, `D`, `I`, or `N` present, the label with the maximum occurrences is assigned to the sentence. If multiple uncertainty classes have the same maximum occurrences, the sentence is labeled as generally uncertain, `U`.
 
 ### &#9749; Footnotes
 

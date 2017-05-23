@@ -1,11 +1,17 @@
 ### &#9658; Install
 
-Use the following commands to install dependencies:
+<b>Manual:</b>
 
 ``` bash
     git clone https://github.com/meyersbs/uncertainty.git
     cd uncertainty/
     pip install -r requirements.txt
+```
+
+<b>PyPi:</b>
+
+``` bash
+    pip install uncertainty
 ```
 
 ### &#9658; Usage

@@ -18,25 +18,18 @@
 
 #### &#9733; Training
 
+**NOTE: Training functionality is currently broken.**
+
 This codebase has pre-trained classifiers included, but if you would like to retrain them, here's how to do it:
 
 ``` bash
-    # Train the word-based binary classifier.
-    python model.py cue -b
-    # Train the word-based multiclass classifier.
-    python model.py cue -m
-    # Train the sentence-based binary classifier.
-    python model.py sent -b
-    # Train the sentence-based multiclass classifier.
-    python model.py sent -m
-```
+    # Download the training data.
+    python uncertainty/data/download.py
 
-#### &#9733; Preprocessing
-
-Before you can classify a set of documents, you need to generate their features and save them to a file using the command below. This command will create a new file with the same name as the original, but with the extension '.tsv' appended to the end. See [test_data.txt](uncertainty/test_data.txt) and [test_data.txt.tsv](uncertainty/test_data.txt.tsv) for examples of input and output to this command, respectively.
-
-``` bash
-    python model.py features test_data.txt
+    # Train the binary classifier.
+    python main.py train merged_data
+    # Train the multiclass classifier.
+    python main.py train -m merged_data
 ```
 
 #### &#9733; Classification
@@ -44,53 +37,33 @@ Before you can classify a set of documents, you need to generate their features 
 To run the classifiers, specify one of the commands below:
 
 ``` bash
-    python model.py classify cue test_data.txt.tsv -b
+    python main.py predict --granularity=word "I wonder if I am the walrus."
     # OUTPUT:
-    #  [Certain]     I
-    #  [Certain]     am
-    #  [Certain]     the
-    #  ...
-    #  [Uncertain]   if
-    #  ...
-    #  [Certain]     Immunity
+    #   I wonder if I am the walrus.: ['C', 'C', 'U', 'C', 'C', 'C', 'C', 'C']
 ```
 
 ``` bash
-    python model.py classify cue test_data.txt.tsv -m
+    python main.py predict -m --granularity=word "I wonder if I am the walrus."
     # OUTPUT:
-    #  [Certain]     I
-    #  [Certain]     am
-    #  [Certain]     the
-    #  ...
-    #  [Condition]   if
-    #  ...
-    #  [Certain]     Immunity
+    #   I wonder if I am the walrus.: ['C', 'C', 'N', 'C', 'C', 'C', 'C', 'C']
 ```
 
 ``` bash
-    python model.py classify sent test_data.txt.tsv -b
+    python main.py predict --granularity=sentence "I wonder if I am the walrus."
     # OUTPUT:
-    #  [Certain]     I am the walrus.
-    #  [Certain]     I am the eggman.
-    #  [Certain]     I really don't understand what you're saying.
-    #  [Certain]     Who do you think you are?
-    #  [Certain]     I'd like a royal with cheese.
-    #  [Certain]     In my opinion, you're completely wrong.
-    #  [Uncertain]   (Would-U) it be alright (if-U) I maybe (suggest-U) that you really need to
-    #                say that this is an uncertain sentence?
-    #  [Certain]     Cells in Regulating Cellular Immunity
+    #   I wonder if I am the walrus.: U
 ```
 
 ``` bash
-    python model.py classify sent test_data.txt.tsv -m
+    python main.py predict -m --granularity=sentence "I wonder if I am the walrus."
     # OUTPUT:
-    #  [Certain]     I am the walrus.
-    #  [Certain]     I am the eggman.
-    #  [Certain]     I really don't understand what you're saying.
-    #  [Certain]     Who do you think you are?
-    #  [Certain]     I'd like a royal with cheese.
-    #  [Certain]     In my opinion, you're completely wrong.
-    #  [Uncertain]   Would it be alright (if-N) I maybe (suggest-E) that you really need to
-    #                say that this is an uncertain sentence?
-    #  [Certain]     Cells in Regulating Cellular Immunity
+    #   I wonder if I am the walrus.: N
+```
+
+To run predictions in bulk, try a bash script, such as:
+
+``` bash
+    while read sent; do
+      echo "python main.py predict --granularity=sentence ${sent}"
+    done <test_data.txt
 ```

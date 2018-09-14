@@ -30,3 +30,6 @@ For questions regarding the annotated dataset or the theory behind the uncertain
 ### &#9749; Footnotes
 
 &#128195; <a name="f1">`[1]`</a> [Vincze, V. (2015). Uncertainty detection in natural language texts (Doctoral dissertation, szte).](http://doktori.bibl.u-szeged.hu/2291/1/Vincze_Veronika_tezis.pdf)
+
+### &#9749; Acknowledgements
+* <b>@DavidMinarsch</b>: Thanks for your contributions to the Wiki!
